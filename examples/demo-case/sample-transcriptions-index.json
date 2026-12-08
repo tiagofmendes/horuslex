@@ -1,0 +1,116 @@
+{
+  "schema": "wa-viewer-forensic-transcriptions-v1",
+  "updatedUtc": "2026-10-27T15:05:00Z",
+  "records": {
+    "bf33e07fa8027b95825600fc07df70c4748dbb103248651d1d9cf41fb917751e": {
+      "audioSha256Hex": "bf33e07fa8027b95825600fc07df70c4748dbb103248651d1d9cf41fb917751e",
+      "audioFilename": "Media/WhatsApp Voice Notes/202643/PTT-DEMO-001.opus",
+      "audioSizeBytes": 18420,
+      "durationSeconds": 14.2,
+      "engine": "faster-whisper",
+      "modelName": "small",
+      "device": "cpu",
+      "computeType": "int8",
+      "parameters": {
+        "temperature": 0.0,
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false
+      },
+      "detectedLanguage": "pt",
+      "languageProbability": 0.986,
+      "transcribedUtc": "2026-10-27T14:50:12Z",
+      "rawAiText": "Confirmando recebimento do laudo preliminar com asinatura sha duzentos e cinquenta e seis.",
+      "segments": [
+        {
+          "id": 0,
+          "start": 0.0,
+          "end": 4.6,
+          "text": "Confirmando recebimento do laudo preliminar",
+          "avgLogprob": -0.18,
+          "noSpeechProb": 0.03,
+          "lowConfidence": false
+        },
+        {
+          "id": 1,
+          "start": 4.6,
+          "end": 9.4,
+          "text": "com asinatura sha duzentos",
+          "avgLogprob": -0.24,
+          "noSpeechProb": 0.05,
+          "lowConfidence": false
+        },
+        {
+          "id": 2,
+          "start": 9.4,
+          "end": 14.2,
+          "text": "e cinquenta e seis.",
+          "avgLogprob": -0.21,
+          "noSpeechProb": 0.04,
+          "lowConfidence": false
+        }
+      ],
+      "confidenceLevel": "ALTA",
+      "avgLogprob": -0.21,
+      "provenanceLabel": "Revisada pelo Perito (base IA faster-whisper/small)",
+      "reviewStatus": "REVIEWED_BY_EXAMINER",
+      "reviewedText": "Confirmando recebimento do laudo preliminar com assinatura SHA-256.",
+      "reviewedBy": "Perito Digital (Demo)",
+      "reviewedUtc": "2026-10-27T15:05:00Z",
+      "reviewNotes": "Corrigida grafia tecnica de assinatura e sigla SHA-256 apos audicao integral do audio."
+    },
+    "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90": {
+      "audioSha256Hex": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "audioFilename": "Media/WhatsApp Voice Notes/202643/PTT-DEMO-002.opus",
+      "audioSizeBytes": 24960,
+      "durationSeconds": 18.0,
+      "engine": "faster-whisper",
+      "modelName": "small",
+      "device": "cpu",
+      "computeType": "int8",
+      "parameters": {
+        "temperature": 0.0,
+        "beam_size": 5,
+        "vad_filter": true,
+        "condition_on_previous_text": false
+      },
+      "detectedLanguage": "pt",
+      "languageProbability": 0.941,
+      "transcribedUtc": "2026-10-26T18:12:45Z",
+      "rawAiText": "Protocolo dois zero dois seis barra nove nove um zero confirmado, ruido ao fundo na sala tecnica, aguardando envio do comprovante.",
+      "segments": [
+        {
+          "id": 0,
+          "start": 0.0,
+          "end": 5.2,
+          "text": "Protocolo dois zero dois seis barra nove nove um zero confirmado,",
+          "avgLogprob": -0.32,
+          "noSpeechProb": 0.06,
+          "lowConfidence": false
+        },
+        {
+          "id": 1,
+          "start": 5.2,
+          "end": 11.8,
+          "text": "ruido ao fundo na sala tecnica,",
+          "avgLogprob": -1.12,
+          "noSpeechProb": 0.42,
+          "lowConfidence": true
+        },
+        {
+          "id": 2,
+          "start": 11.8,
+          "end": 18.0,
+          "text": "aguardando envio do comprovante.",
+          "avgLogprob": -0.48,
+          "noSpeechProb": 0.09,
+          "lowConfidence": false
+        }
+      ],
+      "confidenceLevel": "MEDIA",
+      "avgLogprob": -0.64,
+      "provenanceLabel": "Transcricao IA Offline (faster-whisper/small) — Pendente de Revisao",
+      "reviewStatus": "UNREVIEWED_AI"
+    }
+  }
+}

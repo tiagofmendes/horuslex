@@ -1,0 +1,25 @@
+services:
+  wa-forensic-web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+    image: wa-viewer-web:latest
+    container_name: wa-forensic-web
+    ports:
+      - "127.0.0.1:${WA_WEB_PORT:-8080}:8080"
+    volumes:
+      # Kernel-enforced Read-Only mount for digital evidence (ISO/IEC 27037)
+      - "${WA_EVIDENCE_DIR:-./evidence}:/evidence:ro"
+      # Isolated writable workspace strictly for .crypt15 decryption outputs, uploads & ASR cache
+      - wa-forensic-workspace:/workspace
+    environment:
+      - WA_EVIDENCE_ROOT=/evidence
+      - WA_HOST_EVIDENCE_DIR=${WA_EVIDENCE_DIR:-}
+      - WA_WORKSPACE_DIR=/workspace
+      - WA_AUTO_OPEN_DB=${WA_AUTO_OPEN_DB:-}
+      - WA_AUTO_OPEN_WADB=${WA_AUTO_OPEN_WADB:-}
+      - WA_AUTO_OPEN_MEDIA=${WA_AUTO_OPEN_MEDIA:-}
+    restart: unless-stopped
+
+volumes:
+  wa-forensic-workspace:

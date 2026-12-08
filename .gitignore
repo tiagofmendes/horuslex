@@ -1,0 +1,32 @@
+# Frontend Web
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Python Backend
+backend/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Test & Demo Generated Artifacts
+tests/fixtures/generated/
+examples/demo-case/generated/
+evidence/*
+!evidence/.gitkeep
+*.tmp
+
+# OS & Raw Forensic Evidence Protection (never commit real case binaries)
+.DS_Store
+Thumbs.db
+*.db
+*.db-wal
+*.db-shm
+*.crypt15
+*.crypt14
+*.crypt12
+*.crypt8
+*.crypt7
+*.crypt5
+*.key

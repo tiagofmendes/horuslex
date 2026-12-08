@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="hlEmerald" x1="96" y1="76" x2="424" y2="436" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#25D366" />
+      <stop offset="55%" stop-color="#21C063" />
+      <stop offset="100%" stop-color="#144D37" />
+    </linearGradient>
+    <linearGradient id="hlBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1C1C" />
+      <stop offset="100%" stop-color="#121313" />
+    </linearGradient>
+  </defs>
+
+  <!-- Matte Charcoal Squircle Background -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#hlBg)" stroke="#2A2D2D" stroke-width="6" />
+
+  <!-- Magnifying Glass Handle (Bottom-Right) -->
+  <path
+    d="M356 356 L418 418"
+    stroke="url(#hlEmerald)"
+    stroke-width="44"
+    stroke-linecap="round"
+  />
+
+  <!-- WhatsApp-Inspired Speech Bubble + Forensic Lens Ring -->
+  <path
+    d="M256 88
+       C163.2 88 88 163.2 88 256
+       C88 289.2 97.6 320.2 114.3 346.3
+       L94 422
+       L172.4 401.8
+       C197.4 416 225.8 424 256 424
+       C348.8 424 424 348.8 424 256
+       C424 163.2 348.8 88 256 88 Z"
+    stroke="url(#hlEmerald)"
+    stroke-width="34"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+
+  <!-- 5-Bar Forensic Audio Waveform (Mint-White) -->
+  <g fill="#E9EDEF">
+    <rect x="166" y="236" width="22" height="44" rx="11" />
+    <rect x="205" y="210" width="22" height="96" rx="11" />
+    <rect x="245" y="182" width="22" height="152" rx="11" />
+    <rect x="285" y="214" width="22" height="88" rx="11" />
+    <rect x="324" y="238" width="22" height="40" rx="11" />
+  </g>
+
+  <!-- 4-Point AI Starlight Spark (Upper-Right inside Lens) -->
+  <path
+    d="M327 160
+       L334.5 184.5
+       L359 192
+       L334.5 199.5
+       L327 224
+       L319.5 199.5
+       L295 192
+       L319.5 184.5 Z"
+    fill="#E9EDEF"
+  />
+</svg>

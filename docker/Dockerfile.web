@@ -1,0 +1,46 @@
+# Stage 1: Build React + TypeScript + Tailwind Web App
+FROM node:22-alpine AS frontend-builder
+
+WORKDIR /src/web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+COPY web/ ./
+RUN npm run build
+
+# Stage 2: Strictly Read-Only Python 3.12 + FastAPI Forensic Runtime
+FROM python:3.12-slim AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    WA_EVIDENCE_ROOT=/evidence \
+    WA_WORKSPACE_DIR=/workspace \
+    WA_WEB_DIST_DIR=/app/web/dist \
+    WA_WHISPER_MODEL=small \
+    CT2_VERBOSE=0 \
+    HF_HOME=/workspace/models
+
+WORKDIR /app
+
+# Install minimal ffmpeg runtime and offline Unicode/Emoji fonts for PDF A4 exports
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core fonts-noto-color-emoji \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY backend/requirements.txt backend/requirements-asr.txt ./backend/
+RUN pip install --no-cache-dir -r ./backend/requirements.txt -r ./backend/requirements-asr.txt
+
+COPY backend/app ./backend/app
+COPY --from=frontend-builder /src/web/dist ./web/dist
+
+RUN useradd --create-home --shell /usr/sbin/nologin forensic \
+    && mkdir -p /evidence /workspace/decrypted /workspace/uploads /workspace/models /workspace/transcriptions \
+    && chown -R forensic:forensic /workspace /app
+
+USER forensic
+WORKDIR /app/backend
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3)" || exit 1
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]

@@ -1,0 +1,4 @@
+# Offline forensic audio transcription (CPU int8 + Silero VAD, zero cloud API)
+faster-whisper>=1.1.0
+av<16
+numpy>=1.26.0
